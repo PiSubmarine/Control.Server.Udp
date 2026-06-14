@@ -52,7 +52,7 @@ namespace PiSubmarine::Control::Server::Udp
         struct Packet
         {
             Lease::Api::LeaseId LeaseId;
-            Security::Nonce::Api::Nonce Nonce;
+            Security::Api::Nonce Nonce;
             Security::Aead::Api::Ciphertext Ciphertext;
         };
 
@@ -86,7 +86,7 @@ namespace PiSubmarine::Control::Server::Udp
                 return std::unexpected(MakeContractError());
             }
 
-            Security::Nonce::Api::Nonce nonce;
+            Security::Api::Nonce nonce;
             nonce.Value.assign(
                 bytes.begin() + static_cast<std::ptrdiff_t>(offset),
                 bytes.begin() + static_cast<std::ptrdiff_t>(offset + nonceLength));
@@ -106,10 +106,10 @@ namespace PiSubmarine::Control::Server::Udp
 
     Server::Server(
         Api::Input::ISink& sink,
-        const ::PiSubmarine::Control::IDeserializer& deserializer,
+        const IDeserializer& deserializer,
         const Lease::Api::ILeaseSecretProvider& leaseSecretProvider,
-        const ::PiSubmarine::Security::Aead::Api::IProvider& aeadProvider,
-        ::PiSubmarine::Udp::Api::IReceiver& receiver)
+        const Security::Aead::Api::IProvider& aeadProvider,
+        PiSubmarine::Udp::Api::IReceiver& receiver)
         : m_Sink(sink)
         , m_Deserializer(deserializer)
         , m_LeaseSecretProvider(leaseSecretProvider)

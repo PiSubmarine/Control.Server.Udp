@@ -11,6 +11,7 @@
 #include "PiSubmarine/Control/Server/Udp/Server.h"
 #include "PiSubmarine/Error/Api/MakeError.h"
 #include "PiSubmarine/Lease/Api/ILeaseSecretProviderMock.h"
+#include "PiSubmarine/Security/Api/Nonce.h"
 #include "PiSubmarine/Security/Aead/Api/IProviderMock.h"
 #include "PiSubmarine/Udp/Api/IReceiverMock.h"
 
@@ -103,7 +104,7 @@ namespace PiSubmarine::Control::Server::Udp
             .WillOnce(Return(Error::Api::Result<Lease::Api::LeaseSecret>(MakeLeaseSecret())));
         EXPECT_CALL(aeadProvider, Open(
                         MakeKey(),
-                        Security::Nonce::Api::Nonce{.Value = {std::byte{0x10}}},
+                        Security::Api::Nonce{.Value = {std::byte{0x10}}},
                         Security::Aead::Api::Ciphertext{.Value = {std::byte{0x20}}},
                         MakeAssociatedData()))
             .WillOnce(Return(Error::Api::Result<Security::Aead::Api::Plaintext>(
